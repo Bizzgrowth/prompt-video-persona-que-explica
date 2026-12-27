@@ -47,7 +47,7 @@ LA PERSONA ES UNA CAPA QUE SE CAMBIA
 - La sala pone la sombra de contacto sobre el sofá. Si me grabo de pie o de lado, vuelve a dibujarla.
 
 SI NO HAY GRABACIÓN: EL AVATAR
-Un personaje propio de vinilo mate, hecho con código y sentado en el sofá: cabeza grande, gafas, pelo con volumen, suéter verde tejido, manos con cinco dedos. Boca que se mueve con las sílabas del guion, parpadeo cada 1 a 3 s, respiración y miradas cortas a los lados. Los gestos son los de la grabación y cada mano tarda 0,4 a 0,5 s en llegar. No se parece a nadie real ni a un personaje conocido. Dímelo claro: es un puesto guardado para una persona.
+Un personaje propio de vinilo mate, hecho con código y sentado en el sofá: cabeza grande, gafas, pelo con volumen, suéter verde tejido, manos con cinco dedos y el pulgar del lado correcto (con la palma hacia la cámara y los dedos arriba, los dos pulgares apuntan hacia el cuerpo; revísalo en cada gesto). Boca que se mueve con las sílabas del guion, parpadeo cada 1 a 3 s, respiración y miradas cortas a los lados. Los gestos son los de la grabación y cada mano tarda 0,4 a 0,5 s en llegar. No se parece a nadie real ni a un personaje conocido. Dímelo claro: es un puesto guardado para una persona.
 
 LA SALA Y LA LUZ
 - Un sofá rojo vino de lado a lado, dos cojines crema, cortina marrón de pliegues hondos, pared cálida y una mesa redonda baja que asoma abajo a la derecha.
