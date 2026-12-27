@@ -20,6 +20,8 @@ Este es el prompt para que **Claude Code** te haga un video así contigo y con t
 
 Las imágenes salen de nuestro video terminado, de 29,9 segundos. La persona es un avatar hecho con código, no una grabación, y los nombres de clientes son inventados. Las escenas de las aplicaciones, la hoja de cálculo, la ficha y el tablero no aparecen aquí; el prompt las describe.
 
+**Un sonido para cada cosa que pasa.** Si los pides: el bolígrafo en el cuaderno, la cámara en el icono de fotos, el hielo cuando la venta se enfría. Todo debajo de tu voz.
+
 ## Cómo grabarte
 
 Lo esencial; el prompt trae la lista completa.
@@ -39,7 +41,7 @@ Lo esencial; el prompt trae la lista completa.
 4. **Copia [el prompt](prompt.md)**, cambia lo que está entre `[corchetes]` y pégalo.
 5. **Revisa el guion y el storyboard.** Si vas a grabarte, hazlo después de aprobar el guion.
 6. **Elige una variante,** o pide combinar dos.
-7. **Pide el video.** Sale en MP4 y sin audio. Si quieres que se oiga tu voz, pídelo.
+7. **Pide el video.** Sale en MP4 y sin audio. Si quieres tu voz o efectos de sonido, dilo en los datos del principio: el prompt ya explica cómo se hacen.
 
 > **Antes de lanzarte:** el resultado cambia en cada intento y casi siempre hay que corregir algo. Nosotros terminamos el video con el avatar; el cambio por una persona real está explicado paso a paso, pero todavía no lo hemos probado con una grabación completa. Calcular el video puede tardar bastante según tu computador, y todo esto consume una parte de tu plan.
 
@@ -52,6 +54,7 @@ Lo esencial; el prompt trae la lista completa.
 | **Las tres pantallas** | Lo que tu producto muestra de verdad, siempre con el mismo cliente inventado |
 | **La sala** | Un lugar que se parezca a tu marca: un taller, un consultorio, una cocina |
 | **La palabra** | Corta y fácil de escribir. Es la que la gente va a comentar |
+| **Qué recibe** | Lo que le llega a quien comenta: «y te envío la información». Sin eso, el cierre se queda a medias |
 
 ## Consejos
 

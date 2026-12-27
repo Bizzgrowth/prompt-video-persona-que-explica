@@ -17,8 +17,9 @@ MIS DATOS
 - Tres cosas que se ven en mi producto: [quién te escribió, en qué va, cuándo te toca llamarlo]
 - Lo que hace solo: [la IA contesta y te aparta la cita]
 - Palabra para comentar: [ORDEN]
+- Qué recibe quien la comenta: [y te envío la información]
 - Cliente de ejemplo, inventado: [Valentina Rojas]
-- Voz: [no / la mía, de la grabación]. Colores: [los míos, o los de aquí]
+- Voz: [no / la mía, de la grabación / la mía, en un audio aparte]. Efectos de sonido: [sí / no]. Colores: [los míos, o los de aquí]
 - Duración: [38 segundos sin voz; con mi voz, lo que yo tarde]. 1080x1920, 30 cuadros por segundo.
 Con esos datos escribe el guion completo, de 70 a 80 palabras, y muéstramelo con el storyboard. Lo que se ve en las pantallas tiene que existir en mi producto. Si algo no existe, avísame.
 
@@ -79,7 +80,7 @@ Entre paréntesis, dónde queda la cabeza (x, y) y su radio, en píxeles.
 13. 29,2-31,0 · «LA IA / CONTESTA». Fondo casi negro; la cara queda en dos recortes con borde blanco, los ojos (580 x 182) y la boca (510 x 138), y debajo, un mensaje y su respuesta con el rótulo «Asistente virtual».
 14. 31,0-33,4 · «y te aparta la CITA»: cuatro fichas doradas, un cursor que las recorre y la cita que se abre. Si alguien la debe confirmar, dice «Por confirmar». (502, 1235, 132)
 15. 33,4-34,9 · «Tú / CIERRAS». Solo la persona y las letras. (502, 1010, 176)
-16. 34,9-38,5 · «Comenta / [ORDEN]», una placa oscura de 760 x 296 con mi logo y mi cuenta delante del pecho, y la persona señala hacia abajo. La sala baja al 42 % de luz. Completo antes de los 36,0 s y quieto hasta el final. (502, 1010, 140)
+16. 34,9-38,5 · «Comenta / [ORDEN] / [y te envío la información]», una placa oscura de 760 x 296 con mi logo y mi cuenta delante del pecho, y la persona señala hacia abajo. La sala baja al 42 % de luz. Completo antes de los 36,0 s y quieto hasta el final. (502, 1010, 140)
 El nuestro dura 29,9 s porque lleva el ritmo de una voz que habla. Mudo cuesta leer algunas frases; por eso aquí hay más aire.
 
 CÁMARA Y PANTALLAS
@@ -95,7 +96,7 @@ QUE SE LEA, POR ENCIMA DE CUALQUIER EFECTO
 - Cada frase queda entera y quieta 0,3 s por palabra, y nunca menos de 1 s. Mídelo con código, desde que termina de entrar hasta que empieza a salir. La escena se puede mover; la frase, no.
 - En vertical, todo lo importante va entre los 270 y los 1440 px de alto y entre los 64 y los 940 px de ancho: el resto lo tapan los botones de la aplicación. Nada cruza por encima de un texto mientras se lee.
 - Deja aire alrededor de cada letra en máscaras y recortes: las tildes, la ñ, la «g» y el «¿» son lo primero que se corta.
-- El cierre queda completo y quieto al menos 2,5 s: logo, «Comenta», la palabra y mi cuenta.
+- El cierre queda completo y quieto al menos 2,5 s: logo, «Comenta», la palabra, qué recibe quien comenta y mi cuenta. Un cierre que solo dice «comenta la palabra» queda a medias.
 
 CÓMO SE DIBUJA
 - Una página con un solo lienzo <canvas> del tamaño final y una función dibuja(t) que pinta el segundo t completo, sin depender del cuadro anterior. El mismo t da siempre la misma imagen, en cualquier orden.
@@ -111,7 +112,7 @@ CÓMO SE EXPORTA
 - Un servidor local de Node en 127.0.0.1 y puppeteer-core abren Chrome sin ventana. No captures la pantalla: es lo más lento.
 - La página pide dibuja(i/30) y codifica cada cuadro ahí mismo con VideoEncoder (WebCodecs): avc1.640029, 40 Mb/s variables, por procesador, formato annexb y un cuadro clave al empezar cada parte. Espera cuando haya más de 2 cuadros en cola y manda los trozos a Node en orden, con fetch.
 - Trabaja por partes de 60 cuadros, cada una en su archivo. Si Chrome se cierra, ábrelo y sigue en la parte que falta.
-- ffmpeg une las partes en orden (con -r 30 antes de la entrada, porque el H.264 suelto no trae tiempos) y deja el MP4: H.264 yuv420p, -crf 18, etiquetas bt709, 30 cuadros por segundo, faststart, sin audio, salvo mi voz si la pedí.
+- ffmpeg une las partes en orden (con -r 30 antes de la entrada, porque el H.264 suelto no trae tiempos) y deja el MP4: H.264 yuv420p, -crf 18, etiquetas bt709, 30 cuadros por segundo, faststart, sin audio, salvo mi voz o los efectos si los pedí.
 - Compara un cuadro del MP4 con el mismo cuadro del lienzo. Si un color plano cambia más de 3 niveles de 255, o si Chrome no trae H.264, manda cada cuadro como PNG a ffmpeg con scale=out_color_matrix=bt709:out_range=tv.
 
 TRES PASOS, SIN SALTAR NINGUNO
@@ -119,7 +120,14 @@ Primero escribe en una frase el propósito: quién mira, qué se lleva y qué ha
 1. STORYBOARD. Dibuja con el mismo código del video un cuadro final por escena, a tamaño real, y júntalos en una hoja con el segundo, el texto y qué pasa. Muéstramela y detente hasta que la apruebe.
 2. VARIANTES. Con el storyboard aprobado, dibuja las escenas 2, 3, 11 y 16 en tres versiones que se distingan de verdad: A, sala vino con letras doradas, como aquí; B y C, con otro lugar (un estudio de noche, un taller, una cocina de día), otra luz, otra letra gruesa y mis colores. Ponlas lado a lado, con letra (A, B, C…). Puedes recomendar una; elijo yo, o te pido combinar.
 3. VIDEO. Solo con el storyboard y la variante aprobados. Antes del final, saca un borrador a la mitad del tamaño para revisar el movimiento. Cada versión lleva número nuevo (video_v1.mp4, video_v2.mp4); nunca reemplaces una anterior.
-El video va mudo, aunque la toma traiga sonido: el texto en pantalla lleva la frase completa. Si pido voz, deja la de mi grabación, limpia y en su sitio; música o efectos, solo si los pido. Con avatar, dime al entregar qué archivos cambio para ponerme yo.
+El video va mudo, aunque la toma traiga sonido: el texto en pantalla lleva la frase completa. Si pido voz, deja la de mi grabación, limpia y en su sitio. Si te doy la voz en un audio aparte, transcríbela con el segundo de cada palabra y haz que todo el video, también la boca del avatar, siga esos tiempos. Música, solo si la pido.
+Si pido efectos de sonido:
+- Mira el video mudo y anota cada cosa que el ojo sigue, con su segundo exacto: esa es la lista. El nuestro lleva 67 en 28 segundos.
+- Cada sonido es el de lo que se ve: un disparo de cámara para el icono de fotos, un bolígrafo para el cuaderno, hielo para «ENFRÍA», monedas para las letras que caen. Lo que es pantalla suena a pantalla: clic, tecleo, aviso.
+- Usa grabaciones reales con licencia libre; dime de dónde sale cada una. Nada de tonos sintéticos, platillos ni ruido de fondo continuo, que suena a estática.
+- Dos sonidos seguidos nunca son de la misma familia y ninguna grabación se repite. Los clics conservan su brillo. Si algo se mueve, no dejes más de 0,9 s sin sonido.
+- El golpe cae en el cuadro del contacto. Mi voz siempre va por encima, y en la llamada final, ya quieta, no entra nada nuevo.
+- Voz y efectos juntos quedan en -14 LUFS, con pico por debajo de -2 dB. Con avatar, dime al entregar qué archivos cambio para ponerme yo.
 
 ANTES DE MOSTRARME ALGO
 Mira tus propias imágenes; no respondas de memoria. Con un solo «no», corrige y vuelve a mirar.
